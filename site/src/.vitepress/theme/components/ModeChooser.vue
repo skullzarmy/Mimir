@@ -20,9 +20,9 @@ const modes: SetupMode[] = [
     id: 'desktop',
     title: 'Desktop App',
     subtitle: 'macOS, Windows & Linux',
-    heading: 'Native Obsidian Prism desktop app',
+    heading: 'Local desktop app',
     description:
-      'One cross-platform eframe workspace with live mic + system meters, calendar Join & Record, OS call-app detection, speaker chips, and encrypted SQLite search.',
+      'Cross-platform desktop app with live mic and system meters, calendar Join & Record, OS call detection, speaker renaming, and encrypted SQLite search.',
     command: 'cargo run --release --bin mimir-desktop',
     primaryLabel: 'Getting Started →',
     primaryLink: '/docs/getting-started',
@@ -44,7 +44,7 @@ const modes: SetupMode[] = [
     id: 'mcp',
     title: 'MCP & Editors',
     subtitle: 'Claude, Cursor, Windsurf',
-    heading: 'Zero-friction assistant memory over MCP',
+    heading: 'Assistant memory over local MCP',
     description:
       'Auto-register Mimir with installed AI tools via `mimir connect`. Assistants fetch transcripts, store reusable summaries via `save_summary`, and rename sessions.',
     command: 'mimir connect && mimir mcp',
