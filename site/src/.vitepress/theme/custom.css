@@ -1,0 +1,272 @@
+/* Aligned with Mimir's Obsidian Prism design system (crates/mimir-ui/src/ui_kit.rs)
+ * and USBuddy's VitePress layout: crisp 1px borders, flat surfaces, WCAG AA contrast
+ * in light and dark modes, and zero horizontal overflow on mobile viewports. */
+
+:root {
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --vp-font-family-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --vp-c-brand-1: #0284c7;
+  --vp-c-brand-2: #0369a1;
+  --vp-c-brand-3: #0ea5e9;
+  --vp-c-brand-soft: rgba(14, 165, 233, 0.12);
+
+  --vp-c-text-1: #0f172a;
+  --vp-c-text-2: #334155;
+  --vp-c-text-3: #475569;
+  --vp-c-border: #cbd5e1;
+  --vp-c-divider: #e2e8f0;
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-soft: #f8fafc;
+  --vp-c-bg-alt: #f1f5f9;
+
+  --vp-home-hero-name-color: var(--vp-c-text-1);
+  --vp-home-hero-name-background: none;
+  --vp-home-hero-image-background-image: none;
+  --vp-home-hero-image-filter: none;
+
+  --vp-button-brand-bg: #0284c7;
+  --vp-button-brand-hover-bg: #0369a1;
+  --vp-button-brand-active-bg: #075985;
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+
+  --vp-button-alt-bg: #f1f5f9;
+  --vp-button-alt-hover-bg: #e2e8f0;
+  --vp-button-alt-border: #cbd5e1;
+  --vp-button-alt-text: #0f172a;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --vp-c-brand-1: #67e8f9;
+  --vp-c-brand-2: #38bdf8;
+  --vp-c-brand-3: #0ea5e9;
+  --vp-c-brand-soft: rgba(56, 189, 248, 0.14);
+
+  --vp-c-bg: #06080d;
+  --vp-c-bg-alt: #080c14;
+  --vp-c-bg-elv: #0f172a;
+  --vp-c-bg-soft: #0b101a;
+  --vp-c-border: #182436;
+  --vp-c-divider: #182436;
+  --vp-c-text-1: #e2e8f0;
+  --vp-c-text-2: #94a3b8;
+  --vp-c-text-3: #64748b;
+
+  --vp-button-brand-bg: #0ea5e9;
+  --vp-button-brand-hover-bg: #38bdf8;
+  --vp-button-brand-active-bg: #0284c7;
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #06080d;
+
+  --vp-button-alt-bg: #0b101a;
+  --vp-button-alt-hover-bg: #0f172a;
+  --vp-button-alt-border: #182436;
+  --vp-button-alt-text: #e2e8f0;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+.vp-doc :not(pre) > code,
+.mimir-card code {
+  overflow-wrap: anywhere;
+}
+
+:where(button, a, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.VPHero .name {
+  letter-spacing: -0.03em;
+}
+
+.VPHero .text {
+  color: var(--vp-c-text-2);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.VPHero .image-src {
+  filter: none;
+}
+
+.VPHome {
+  padding-bottom: 64px;
+}
+
+.mimir-section {
+  max-width: 1152px;
+  margin: 48px auto 0;
+  padding: 0 24px;
+}
+
+.mimir-section h2 {
+  font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+  border-top: none;
+  padding-top: 0;
+  color: var(--vp-c-text-1);
+}
+
+.mimir-section-lead {
+  color: var(--vp-c-text-2);
+  margin: 0 0 22px;
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.mimir-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .mimir-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .mimir-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mimir-card {
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 10px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.mimir-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--vp-c-text-1);
+}
+
+.mimir-card p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+  margin: 0;
+}
+
+.mimir-chooser-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .mimir-chooser-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .mimir-chooser-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mimir-chooser-tab {
+  text-align: left;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mimir-chooser-tab:hover {
+  border-color: var(--vp-c-brand-2);
+}
+
+.mimir-chooser-tab.active {
+  background: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-2);
+}
+
+.mimir-chooser-tab-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--vp-c-text-1);
+  margin-bottom: 4px;
+}
+
+.mimir-chooser-tab-sub {
+  font-size: 0.82rem;
+  color: var(--vp-c-text-2);
+}
+
+.mimir-chooser-panel {
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.mimir-chooser-panel h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: var(--vp-c-text-1);
+}
+
+.mimir-chooser-panel p {
+  margin: 0 0 14px;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+
+.mimir-chooser-code {
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.85rem;
+  color: var(--vp-c-brand-1);
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+
+.mimir-chooser-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.mimir-chooser-links a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.mimir-chooser-links a:hover {
+  text-decoration: underline;
+}

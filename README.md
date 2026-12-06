@@ -1,78 +1,81 @@
+<div align="center">
+
+<img src="assets/brand/mimir-icon.svg" width="128" alt="Mimir">
+
 # Mimir
 
-**100% local, zero-telemetry, covert dual-channel transcription for AI assistants** — powered by Cactus Compute's **Whistle AI** (`whistle.cact`, 16.9 MB CPU model).
+**100% local, covert dual-channel meeting transcription.**
 
-Mimir captures both your local microphone and system audio simultaneously, suppresses speaker-to-mic bleed, diarizes speakers locally, and exposes clean transcription records directly to any AI assistant via **MCP**, **loopback HTTP/SSE**, **CLI pipes**, or a **local drop folder**.
+[Website](https://skullzarmy.github.io/Mimir/) ·
+[Getting Started](docs/GETTING-STARTED.md) ·
+[Capture & Diarization](docs/CAPTURE-AND-DIARIZATION.md) ·
+[Calendar & Call Apps](docs/CALENDAR-AND-CALL-APPS.md) ·
+[MCP & Assistants](docs/MCP-AND-ASSISTANTS.md) ·
+[USBuddy Local AI](docs/LOCAL-INFERENCE-USBUDDY.md)
 
----
-
-## Features
-
-- **100% Local & Zero Telemetry**: Runs Whistle AI (`whistle.cact`) directly on CPU via `libcactus` (`libloading` C FFI) — no cloud accounts, no API keys, no outbound telemetry.
-- **Dual-Channel Capture**: Separates local mic (`Host`) from system audio (`System`) with acoustic bleed gating, ghost-echo deduplication, and optional multi-speaker mic diarization (`--diarize-mic`).
-- **Universal Assistant Connectivity**:
-  - **MCP (`stdio`)**: `mimir mcp` + one-click `mimir connect` auto-registration for Claude Desktop, Claude Code, Cursor, Gemini CLI, Antigravity, and Windsurf.
-  - **Local HTTP REST + SSE + OpenAPI 3.1**: Loopback-only (`127.0.0.1`) with per-user `0600` bearer token and strict `Host` validation.
-  - **CLI & Drop Folder**: Markdown, JSON/JSONL, SRT, and WebVTT exports + FTS5 full-text search.
-- **Native macOS & Cross-Platform Desktop UIs**:
-  - **macOS (`Mimir.app` / `Mimir.dmg`)**: SwiftUI app with `ScreenCaptureKit` system audio tap, menu bar extra, and GitHub Releases update checker.
-  - **Cross-Platform (`mimir-desktop`)**: Native `eframe`/`egui` desktop app for macOS, Windows, and Linux.
+</div>
 
 ---
 
-## Quick Start
+Dual-channel microphone and system-audio capture, local speaker diarization, and encrypted transcript memory in one native Rust binary. Record Zoom, Google Meet, Microsoft Teams, Slack, Discord, FaceTime, or in-room conversations without bots joining your call or audio leaving your machine.
 
-### 1. Download `whistle.cact` & Build
+Pair Mimir with any AI assistant over MCP—or connect it directly to its sister app **[USBuddy](https://github.com/skullzarmy/USBuddy)** for a 100% offline, air-gapped meeting notes and summarization stack.
 
-```bash
-# Build Rust CLI + cross-platform desktop app
+## Workflows
+
+### Desktop App & Live Capture
+Cross-platform `eframe` desktop app (`mimir-desktop` / `Mimir.app`) for macOS, Windows, and Linux. Captures your mic (`Host`) and system output (`System`) simultaneously with acoustic bleed gating, neural Silero VAD, WeSpeaker CAM++ speaker embeddings, and optional ChaCha20-Poly1305 encryption at rest.
+
+[Capture & Diarization guide](docs/CAPTURE-AND-DIARIZATION.md)
+
+### Calendar & Call-App Awareness
+Integrates with local calendars (Apple Calendar via `EventKit`, Thunderbird SQLite, `.ics` feeds, CalDAV, and Google/Microsoft OAuth) for 1-click **Join & Record**, plus OS-level call detection across Zoom, Meet, Teams, Slack, Discord, FaceTime, and Webex to prefill titles and participant keywords.
+
+[Calendar & Call Apps guide](docs/CALENDAR-AND-CALL-APPS.md)
+
+### Assistant Bridge & MCP
+Stdio MCP (`mimir mcp`), one-click `mimir connect` registration (Claude Desktop, Claude Code, Cursor, Gemini CLI, Antigravity, Windsurf), token-gated loopback HTTP/SSE (`127.0.0.1:7331`), CLI pipes, and Markdown/JSONL drop-folder sync. Assistants can read transcripts (`get_transcript`), cache summaries (`save_summary` / `get_summary`), and rename sessions (`rename_session`).
+
+[MCP & Assistants guide](docs/MCP-AND-ASSISTANTS.md)
+
+### Fully Local Inference with USBuddy
+Want completely offline meeting summaries, action items, and Q&A with zero cloud APIs? Pair Mimir with its sister app **[USBuddy](https://github.com/skullzarmy/USBuddy)** (`https://skullzarmy.github.io/USBuddy/`). USBuddy includes a built-in Mimir MCP client (`127.0.0.1:7331/mcp` or `mimir mcp`) that pulls live transcripts into RAM, summarizes with your local GGUF model, and saves structured notes back to Mimir.
+
+[USBuddy Local AI guide](docs/LOCAL-INFERENCE-USBUDDY.md)
+
+## Quickstart
+
+Download a release from [GitHub Releases](https://github.com/skullzarmy/Mimir/releases), or build from source:
+
+```sh
+git clone https://github.com/skullzarmy/Mimir.git
+cd Mimir
 cargo build --release --bin mimir --bin mimir-desktop
-
-# Download and SHA-256 verify whistle.cact (16.9 MB)
-./target/release/mimir fetch
-
-# Auto-register Mimir MCP with installed AI assistants
+./target/release/mimir fetch --all
 ./target/release/mimir connect
+./target/release/mimir start --tail --serve
 ```
 
-### 2. CLI Usage
+On macOS, build the signed `.app` bundle and `.dmg` installer with `./macos/scripts/bundle.sh` and `./macos/scripts/package_dmg.sh`. See [Getting Started](docs/GETTING-STARTED.md).
 
-```bash
-# Start live dual-channel capture with tail output and local HTTP/SSE server
-mimir start --tail --serve
+## Comparison
 
-# Multi-speaker room mode (diarize multiple local mic speakers)
-mimir start --diarize-mic --tail
+| Capability | Mimir | Cloud Meeting Bots | OS Voice Memos / Dictation |
+| --- | --- | --- | --- |
+| Covert (no bot in call) | Yes | No ("Bot joined") | Yes |
+| Mic + System separation | Dual-channel (`Host` vs `System`) | Mixed / server-side | Mic-only |
+| Local speaker diarization | WeSpeaker CAM++ ONNX + voiceprints | Cloud | None |
+| Offline CPU transcription | Whistle AI (`16.9 MB`) + Silero VAD | Cloud upload | Partial |
+| At-rest encryption | ChaCha20-Poly1305 (DB, FTS5, WAL, WAV) | Vendor disk | OS disk |
+| Assistant protocols | MCP (`stdio` + HTTP/SSE), CLI, Drop dir | SaaS exports | Manual copy |
+| Cross-platform | macOS, Windows, Linux | Web / SaaS | Single OS |
 
-# List, search, rename, archive, delete, and export transcripts
-mimir sessions
-mimir search "architecture"
-mimir rename-session <uuid> "Design Sync"
-mimir archive <uuid>
-mimir delete <uuid>
-mimir export <uuid> --format md
-mimir latest --format md | pbcopy
-```
+## Reference
 
-### 3. macOS `.app` & `.dmg` Build
-
-```bash
-./macos/scripts/bundle.sh
-./macos/scripts/package_dmg.sh
-# Outputs: macos/build/Mimir.app and macos/build/Mimir.dmg
-```
-
----
-
-## Testing
-
-```bash
-cargo test --workspace
-./macos/scripts/build.sh && ./macos/.build/*/debug/MimirCoreTests
-```
-
----
-
-## License
-
-Released into the public domain under **The Unlicense**. See [LICENSE](LICENSE).
+- [Architecture](ARCHITECTURE.md)
+- [Getting Started](docs/GETTING-STARTED.md)
+- [Capture & Diarization](docs/CAPTURE-AND-DIARIZATION.md)
+- [Calendar & Call Apps](docs/CALENDAR-AND-CALL-APPS.md)
+- [MCP & Assistants](docs/MCP-AND-ASSISTANTS.md)
+- [USBuddy Local AI](docs/LOCAL-INFERENCE-USBUDDY.md)
+- [Security](SECURITY.md) · [License (The Unlicense)](LICENSE)
